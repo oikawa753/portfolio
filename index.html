@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Top</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- ヘッダー -->
+  <header class="border-b border-gray-300 bg-white fixed top-0 left-0 w-full z-50">
+    <div class="flex justify-between items-center px-6 py-4">
+
+      <h1 class="text-xl font-semibold text-gray-700">
+        <a href="index.html">Nagomi Oikawa</a>
+      </h1>
+
+      <!-- バーガーボタン -->
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none transition-all duration-300">
+        <span id="menu-icon" class="text-3xl">☰</span>
+      </button>
+
+      <!-- PCメニュー -->
+      <nav class="hidden md:flex space-x-6 text-gray-600">
+        <a href="profile.html">Profile</a>
+        <a href="skills.html">Skills</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SPサイドメニュー -->
+  <nav id="mobile-menu"
+       class="fixed top-0 right-0 w-64 h-full bg-[#eef2f7] shadow-lg transform translate-x-full opacity-0
+              transition-all duration-300 flex flex-col space-y-6 px-6 py-20 text-gray-700 z-40">
+
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- オーバーレイ -->
+  <div id="overlay"
+       class="fixed inset-0 bg-black bg-opacity-30 opacity-0 pointer-events-none transition-opacity duration-300 z-30"></div>
+
+  <!-- ファーストビュー -->
+  <section id="firstview" class="firstview text-center px-6 pt-32 pb-20 relative overflow-hidden">
+    <div class="fv-bg absolute inset-0"></div>
+
+    <div class="relative">
+      <div class="fv-line-top opacity-0 animate-fade-in"></div>
+      <h2 class="fv-title opacity-0 animate-slide-up">Portfolio</h2>
+      <div class="fv-line-bottom opacity-0 animate-fade-in-delay"></div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer-area text-gray-600 text-center py-8">
+    <p class="text-sm mb-2">© 2026 Nagomi Oikawa</p>
+    <p class="text-xs text-gray-500">Portfolio Website</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // ハンバーガーメニュー
+    const menuBtn = document.getElementById("menu-btn");
+    const menuIcon = document.getElementById("menu-icon");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const overlay = document.getElementById("overlay");
+
+    let menuOpen = false;
+
+    function closeMenu() {
+      mobileMenu.classList.add("translate-x-full", "opacity-0");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      menuIcon.textContent = "☰";
+      menuOpen = false;
+    }
+
+    menuBtn.addEventListener("click", () => {
+      menuOpen = !menuOpen;
+
+      if (menuOpen) {
+        mobileMenu.classList.remove("translate-x-full", "opacity-0");
+        overlay.classList.remove("opacity-0", "pointer-events-none");
+        menuIcon.textContent = "✕";
+      } else {
+        closeMenu();
+      }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    // 肉球カーソルアニメーション
+    const fv = document.getElementById("firstview");
+
+    if (fv) {
+      let lastTime = 0;
+
+      fv.addEventListener("mousemove", function(e) {
+        const now = Date.now();
+        if (now - lastTime < 180) return;
+        lastTime = now;
+
+        const paw = document.createElement("div");
+        paw.className = "cursor-paw";
+        paw.style.left = e.pageX + "px";
+        paw.style.top = e.pageY + "px";
+        document.body.appendChild(paw);
+
+        setTimeout(() => {
+          paw.remove();
+        }, 1200);
+      });
+    }
+  </script>
+
+</body>
+</html>

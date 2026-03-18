@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-[#eef2f7] text-gray-800">
+
+  <!-- ヘッダー -->
+  <header class="border-b border-gray-300 bg-white fixed top-0 left-0 w-full z-50">
+    <div class="flex justify-between items-center px-6 py-4">
+
+      <h1 class="text-xl font-semibold text-gray-800">
+        <a href="index.html" class="hover:text-gray-900">Nagomi Oikawa</a>
+      </h1>
+
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none transition-all duration-300">
+        <span id="menu-icon" class="text-3xl">☰</span>
+      </button>
+
+      <nav class="hidden md:flex space-x-6 text-gray-700">
+        <a href="profile.html">Profile</a>
+        <a href="skills.html">Skills</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SPサイドメニュー -->
+  <nav id="mobile-menu"
+       class="fixed top-0 right-0 w-64 h-full bg-[#eef2f7] shadow-lg transform translate-x-full opacity-0
+              transition-all duration-300 flex flex-col space-y-6 px-6 py-20 text-gray-700 z-40">
+
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- オーバーレイ -->
+  <div id="overlay"
+       class="fixed inset-0 bg-black bg-opacity-30 opacity-0 pointer-events-none transition-opacity duration-300 z-30"></div>
+
+  <!-- 固定ヘッダーの余白 -->
+  <div class="page-header-space"></div>
+
+  <!-- メイン -->
+  <main class="max-w-4xl mx-auto px-6 py-16">
+
+    <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">Skills</h2>
+
+    <!-- スキル一覧 -->
+    <section class="mb-16">
+      <h3 class="text-xl font-semibold text-gray-800 mb-6">学習した技術一覧</h3>
+
+      <div class="grid md:grid-cols-3 gap-6 text-gray-800">
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">HTML / CSS</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">JavaScript</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">TypeScript</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">React</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">Next.js</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">Java（基礎）</h4>
+        </div>
+
+        <div class="p-6 rounded shadow-sm skill-card text-center">
+          <h4 class="text-lg font-semibold mb-2">PHP（学習中）</h4>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 使用ツール -->
+    <section class="mb-16">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">使用ツール</h3>
+      <ul class="space-y-3 text-gray-700">
+        <li>・Visual Studio Code</li>
+        <li>・Git / GitHub</li>
+        <li>・Docker</li>
+        <li>・Node.js / npm</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer-area text-gray-600 text-center py-8">
+    <p class="text-sm mb-2">© 2026 Nagomi Oikawa</p>
+    <p class="text-xs text-gray-500">Portfolio Website</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const menuIcon = document.getElementById("menu-icon");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const overlay = document.getElementById("overlay");
+
+    let menuOpen = false;
+
+    function closeMenu() {
+      mobileMenu.classList.add("translate-x-full", "opacity-0");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      menuIcon.textContent = "☰";
+      menuOpen = false;
+    }
+
+    menuBtn.addEventListener("click", () => {
+      menuOpen = !menuOpen;
+
+      if (menuOpen) {
+        mobileMenu.classList.remove("translate-x-full", "opacity-0");
+        overlay.classList.remove("opacity-0", "pointer-events-none");
+        menuIcon.textContent = "✕";
+      } else {
+        closeMenu();
+      }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+  </script>
+
+</body>
+</html>

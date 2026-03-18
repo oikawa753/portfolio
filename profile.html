@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-[#eef2f7] text-gray-800">
+
+  <!-- ヘッダー -->
+  <header class="border-b border-gray-300 bg-white fixed top-0 left-0 w-full z-50">
+    <div class="flex justify-between items-center px-6 py-4">
+
+      <h1 class="text-xl font-semibold text-gray-700">
+        <a href="index.html">Nagomi Oikawa</a>
+      </h1>
+
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none transition-all duration-300">
+        <span id="menu-icon" class="text-3xl">☰</span>
+      </button>
+
+      <nav class="hidden md:flex space-x-6 text-gray-600">
+        <a href="profile.html">Profile</a>
+        <a href="skills.html">Skills</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SPサイドメニュー -->
+  <nav id="mobile-menu"
+       class="fixed top-0 right-0 w-64 h-full bg-[#eef2f7] shadow-lg transform translate-x-full opacity-0
+              transition-all duration-300 flex flex-col space-y-6 px-6 py-20 text-gray-700 z-40">
+
+    <a href="profile.html">Profile</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- オーバーレイ -->
+  <div id="overlay"
+       class="fixed inset-0 bg-black bg-opacity-30 opacity-0 pointer-events-none transition-opacity duration-300 z-30"></div>
+
+  <!-- 固定ヘッダーの余白 -->
+  <div class="page-header-space"></div>
+
+  <!-- メイン -->
+  <main class="max-w-4xl mx-auto px-6 py-16">
+
+    <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">Profile</h2>
+
+    <section class="mb-16">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">自己紹介</h3>
+      <p class="text-gray-700 leading-relaxed">
+        はじめまして。<br>
+        及川 和美(おいかわ なごみ)です。<br><br>
+        企業カリキュラムおよび自己学習を通して、HTML/CSS、JavaScript、TypeScript を中心に学び、<br>
+        React や Next.js を用いたサイト制作や学習用アプリの制作にも取り組んできました。<br><br>
+        学習を進める中で、コードを書いて動くものを作る楽しさを強く感じ、<br>
+        技術を通して価値を生み出せるエンジニアという職種に更に魅力を感じています。<br><br>
+        これまではフロントエンドを中心に学習してきましたが、現在はPHP や Docker を使ったバックエンドの基礎にも取り組んでいます。<br>
+        将来的にはフルスタックエンジニアとして開発に携われるよう、学習を継続していきます。
+      </p>
+    </section>
+
+    <section class="mb-16">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">趣味・好きなこと</h3>
+      <p class="text-gray-700 leading-relaxed">
+        お散歩、美味しいご飯を食べること、犬と戯れること。
+      </p>
+    </section>
+
+    <section class="mb-16">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">連絡先</h3>
+      <p class="text-gray-700 leading-relaxed">
+        ✉️Mail：nagomi.oikawa@gmail.com
+      </p>
+    </section>
+
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer-area text-gray-600 text-center py-8">
+    <p class="text-sm mb-2">© 2026 Nagomi Oikawa</p>
+    <p class="text-xs text-gray-500">Portfolio Website</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const menuIcon = document.getElementById("menu-icon");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const overlay = document.getElementById("overlay");
+
+    let menuOpen = false;
+
+    function closeMenu() {
+      mobileMenu.classList.add("translate-x-full", "opacity-0");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      menuIcon.textContent = "☰";
+      menuOpen = false;
+    }
+
+    menuBtn.addEventListener("click", () => {
+      menuOpen = !menuOpen;
+
+      if (menuOpen) {
+        mobileMenu.classList.remove("translate-x-full", "opacity-0");
+        overlay.classList.remove("opacity-0", "pointer-events-none");
+        menuIcon.textContent = "✕";
+      } else {
+        closeMenu();
+      }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+  </script>
+
+</body>
+</html>
